@@ -14,6 +14,15 @@ open dist/index.html      # or double-click it
 - **💥 Mayhem** — skip straight to the end-of-game battle.
 - **Speed**, **Chaos** (background skirmishes), **AI think** (time per move), **Glyphs**, **Sound**.
 
+`make` lists the common commands: `make open`, `make serve`, `make test`, `make deploy`.
+
+## Deploy
+The game deploys the same way as Suspect Packet, to `https://activeminds.ie/games/void-gambit/`, using the deploy script in the `games-hub` repo (cloned next to this one, or set `HUB=`). `game.json` and `cover.svg` describe it on the hub.
+```
+make deploy-dry   # show what would be uploaded
+make deploy       # build and upload (uses AWS profile `oversay`; override with `AWS_PROFILE=`)
+```
+
 ## The fleets
 | Piece | Ship |
 |---|---|
@@ -26,5 +35,6 @@ open dist/index.html      # or double-click it
 
 ## Develop
 - Source is in `src/` (see `CLAUDE.md` for the map); `build.py` joins it into `dist/index.html`.
+- `make setup` once, then `make test` runs both tests.
 - `node tests/perft.js` checks the chess rules; `python3 tests/run.py` plays it in a real browser (needs Playwright: `pip install playwright && playwright install chromium`).
 - `docs/design-notes.md` has the design decisions and an ideas list; `docs/graphics-style.md` describes the visual style.

@@ -1,0 +1,18 @@
+{
+  "id": "void-gambit",
+  "name": "Void Gambit",
+  "tagline": "Space chess where every capture is a firefight.",
+  "description": "Isometric space chess. The Azure Coalition and the Crimson Armada fight on a floating board: every piece is a squadron of ships, and checkmate sets off an all-out 3D battle. Play as Azure against the computer, or watch the two fleets fight it out.",
+  "ages": "8+",
+  "minAge": 8,
+  "path": "/games/void-gambit/",
+  "version": "dev",
+  "updatedAt": "1970-01-01T00:00:00Z",
+  "accent": "#4fd8ff",
+  "tags": [
+    "chess",
+    "strategy",
+    "space"
+  ],
+  "thumbnail": "cover.svg"
+}

@@ -8,6 +8,11 @@ Isometric space-chess in one standalone HTML page. Two fleets (Azure Coalition =
 - `python3 tests/run.py` → browser smoke test (auto battle, checkmate→Mayhem, Mayhem button, no page errors). Needs Playwright. Screenshots in `tests/shots/` (git-ignored).
 - After any change: build, run both tests, and look at the screenshots.
 
+`make` lists shortcuts for these (`make setup`, `make test`, `make deploy-dry`).
+
+## Hosting
+`game.json` and `cover.svg` at the repo root are read by the games hub deploy script (`make deploy` runs `../games-hub/deploy.sh void-gambit .`), which stamps `version` and `updatedAt`. `build.py` does not copy them. The hub serves all games from one origin: the game stores nothing today, and any browser-storage key added must start with `void-gambit-`.
+
 ## How the source fits
 `build.py` puts `src/style.css` and the JS into `src/index.html`. JS files are **fragments of one script**, joined in filename order:
 - `00-engine.js` — chess rules + AI. Top-level, no DOM, so Node can load it. Keep it DOM-free.
