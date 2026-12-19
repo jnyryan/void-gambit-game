@@ -1,0 +1,24 @@
+  html,body{margin:0;height:100%;background:#02030a;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe6ff}
+  canvas{display:block;cursor:crosshair}
+  .hud{position:fixed;pointer-events:none}
+  #top{left:18px;top:14px}
+  #title{font-size:22px;letter-spacing:6px;font-weight:700;color:#e9f6ff;text-shadow:0 0 12px #3cc8ff}
+  #sub{font-size:11px;letter-spacing:2px;color:#7fa6c9;margin-top:2px}
+  #status{margin-top:10px;font-size:13px;color:#bfe8ff;min-height:18px}
+  #panel{right:14px;top:14px;width:250px;bottom:86px;background:rgba(6,14,32,.62);border:1px solid rgba(110,200,255,.22);border-radius:8px;padding:10px 12px;box-sizing:border-box;display:flex;flex-direction:column;pointer-events:auto;backdrop-filter:blur(3px)}
+  #score{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
+  .az{color:#7fe3ff}.cr{color:#ff7a55}
+  #game{font-size:11px;color:#7fa6c9;margin-bottom:6px}
+  #log{flex:1;overflow-y:auto;font-size:12px;line-height:1.55;color:#a9c6e4}
+  #log div{display:grid;grid-template-columns:30px 1fr 1fr}
+  #log span:first-child{color:#55708f}
+  #bar{left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;gap:10px;padding:0 16px;background:linear-gradient(0deg,rgba(2,4,12,.92),rgba(2,4,12,0));pointer-events:auto;flex-wrap:wrap}
+  button{font:inherit;font-size:12px;background:rgba(20,40,80,.7);color:#d6efff;border:1px solid rgba(120,210,255,.35);border-radius:5px;padding:7px 11px;cursor:pointer}
+  button:hover{background:rgba(40,80,140,.8)}
+  button.on{border-color:#7fe3ff;box-shadow:0 0 8px rgba(127,227,255,.5)}
+  label{font-size:11px;color:#8fb3d6;display:flex;align-items:center;gap:6px}
+  input[type=range]{width:90px;accent-color:#5fd8ff}
+  #banner{left:0;right:0;top:38%;text-align:center;font-size:44px;font-weight:800;letter-spacing:10px;opacity:0;transition:opacity .35s;text-shadow:0 0 18px currentColor}
+  #banner small{display:block;font-size:14px;letter-spacing:4px;font-weight:400;margin-top:6px}
+  #legend{left:18px;bottom:82px;font-size:10.5px;color:#7b98b8;line-height:1.6}
+  @media (max-width:820px){#panel{display:none}#legend{display:none}}
