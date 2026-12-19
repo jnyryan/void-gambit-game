@@ -1,0 +1,31 @@
+# Push to main -> build this game and publish it to https://activeminds.ie/games/void-gambit/
+# This file and .github/deploy/ are copies from the games-hub repo: change them there
+# and copy them again (games-hub/scripts/copy-pipeline.sh).
+# Needs the repository secret AWS_ROLE_ARN.
+name: Deploy to activeminds.ie
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: games-index
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      - run: .github/deploy/deploy.sh void-gambit .
