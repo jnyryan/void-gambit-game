@@ -9,6 +9,8 @@ One standalone HTML page, drawn by hand on Canvas 2D. No libraries, no images, w
 python3 build.py
 open dist/index.html      # or double-click it
 ```
+Want to build your own version from scratch? Start with [the original prompt](docs/starting-prompt.md).
+
 - **⟳ Auto battle** — the two AIs play each other; a new game starts after each one ends.
 - **♙ Play as Azure** — click a squadron, then a highlighted square (pawns promote to a queen).
 - **💥 Mayhem** — skip straight to the end-of-game battle.
@@ -22,6 +24,7 @@ The game deploys the same way as Suspect Packet, to `https://activeminds.ie/game
 make deploy-dry   # show what would be uploaded
 make deploy       # build and upload (uses AWS profile `oversay`; override with `AWS_PROFILE=`)
 ```
+If you made your own game from [the original prompt](docs/starting-prompt.md), these steps deploy it too once it has its own `build.py`, `game.json` and `cover.svg`.
 
 ## The fleets
 | Piece | Ship |
@@ -37,4 +40,5 @@ make deploy       # build and upload (uses AWS profile `oversay`; override with 
 - Source is in `src/` (see `CLAUDE.md` for the map); `build.py` joins it into `dist/index.html`.
 - `make setup` once, then `make test` runs both tests.
 - `node tests/perft.js` checks the chess rules; `python3 tests/run.py` plays it in a real browser (needs Playwright: `pip install playwright && playwright install chromium`).
+- [`docs/starting-prompt.md`](docs/starting-prompt.md) is the prompt that started the game.
 - `docs/design-notes.md` has the design decisions and an ideas list; `docs/graphics-style.md` describes the visual style.
